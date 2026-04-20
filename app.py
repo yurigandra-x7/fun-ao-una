@@ -1,28 +1,34 @@
-# Importar bibliotecas necessárias
-import math
 import matplotlib.pyplot as plt
 
-# Definir a função
+# Entrada do usuário
+base = int(input("Digite a base: "))
+expoente = int(input("Digite o expoente: "))
 
+# Gerando valores até o expoente escolhido
+x = list(range(1, expoente + 1))
+y = [base ** i for i in x]
 
-def f(x):
-    return x**3 - 3*x
+# Estilo bonito
+plt.style.use('seaborn-v0_8-darkgrid')
 
+plt.figure(figsize=(8, 5))
 
-# --- Python (Math) ---
-# Calcular alguns valores da função
-print("Valores da função f(x) = x^3 - 3x")
-for x in [-1, 0, 1]:
-    print(f"f({x}) = {f(x)}")
+# Linha + pontos
+plt.plot(x, y, marker='o', linewidth=2)
 
-# --- Python (Matplotlib) ---
-# Preparar dados para o gráfico
-x = [i*0.1 for i in range(-20, 21)]  # de -2 a 2
-y = [f(i) for i in x]
+# Destacando o resultado final
+plt.scatter(expoente, base**expoente, s=120)
 
-# Desenhar gráfico
-plt.plot(x, y)
-plt.axhline(0, color='black')  # eixo X
-plt.axvline(0, color='black')  # eixo Y
-plt.title("Gráfico de f(x) = x^3 - 3x")
+# Texto do resultado
+plt.text(expoente, base**expoente,
+         f'{base}^{expoente} = {base**expoente}',
+         ha='left')
+
+# Títulos
+plt.title('Crescimento da Potência', fontsize=14)
+plt.xlabel('Expoente', fontsize=12)
+plt.ylabel('Resultado', fontsize=12)
+
+# Mostrar gráfico
+plt.tight_layout()
 plt.show()
